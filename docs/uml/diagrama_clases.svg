@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="1200" height="770">
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+    <marker id="depArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.8"/>
+    </marker>
+    <marker id="implArrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <polygon points="1,1 13,7 1,13" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    </marker>
+    <marker id="assocArrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="770" fill="#f8fafc" rx="12"/>
+  <text x="600" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Diagrama de Clases — Roles del Patrón Service Locator (Servicios de Biblioteca)</text>
+
+  <!-- CONSUMIDORES -->
+  <g transform="translate(30, 70)">
+    <rect width="315" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect width="315" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="157" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«Consumidor 1»</text>
+    <text x="157" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e1b4b">ModuloPrestamosBiblioteca</text>
+    <line x1="0" y1="42" x2="315" y2="42" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="12" y="64" font-size="11" fill="#334155">- localizador: LocalizadorServiciosBiblioteca</text>
+    <text x="12" y="88" font-size="11" font-weight="bold" fill="#5b21b6">+ registrarYNotificarPrestamo(...): void</text>
+  </g>
+
+  <g transform="translate(30, 225)">
+    <rect width="315" height="125" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect width="315" height="42" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="157" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#5b21b6">«Consumidor 2»</text>
+    <text x="157" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e1b4b">ModuloDevolucionesBiblioteca</text>
+    <line x1="0" y1="42" x2="315" y2="42" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="12" y="64" font-size="11" fill="#334155">- localizador: LocalizadorServiciosBiblioteca</text>
+    <text x="12" y="88" font-size="11" font-weight="bold" fill="#5b21b6">+ notificarDevolucionConRespaldo(...): void</text>
+  </g>
+
+  <!-- SERVICE LOCATOR: LocalizadorServiciosBiblioteca -->
+  <g transform="translate(420, 70)">
+    <rect width="420" height="195" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+    <rect width="420" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="210" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#1e40af">«Service Locator — Registro Central»</text>
+    <text x="210" y="37" text-anchor="middle" font-size="15" font-weight="bold" fill="#172554">LocalizadorServiciosBiblioteca</text>
+    <line x1="0" y1="46" x2="420" y2="46" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="14" y="68" font-size="11" fill="#334155">- registroServicios: Map&lt;String, ServicioNotificacion&gt;</text>
+    <line x1="0" y1="80" x2="420" y2="80" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="14" y="102" font-size="11.5" font-weight="bold" fill="#1d4ed8">+ registrarServicio(clave, servicio): void</text>
+    <text x="14" y="124" font-size="11.5" font-weight="bold" fill="#1d4ed8">+ obtenerServicio(clave: String): ServicioNotificacion</text>
+    <text x="14" y="146" font-size="11" fill="#1e293b">+ existeServicio(clave: String): boolean</text>
+    <text x="14" y="168" font-size="11" fill="#1e293b">+ obtenerClavesRegistradas(): Set&lt;String&gt;</text>
+  </g>
+
+  <!-- EXCEPCIÓN CONTROLADA: ServicioNoEncontradoException -->
+  <g transform="translate(445, 315)">
+    <rect width="370" height="110" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+    <rect width="370" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="185" y="15" text-anchor="middle" font-size="10.5" font-style="italic" fill="#991b1b">«RuntimeException — Control Explícito»</text>
+    <text x="185" y="33" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#7f1d1d">ServicioNoEncontradoException</text>
+    <text x="12" y="62" font-size="11" fill="#334155">- claveSolicitada: String</text>
+    <text x="12" y="84" font-size="11" fill="#334155">- clavesDisponibles: Set&lt;String&gt;</text>
+  </g>
+
+  <!-- INTERFAZ DE SERVICIO: ServicioNotificacion -->
+  <g transform="translate(905, 70)">
+    <rect width="265" height="150" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+    <rect width="265" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>
+    <text x="132" y="18" text-anchor="middle" font-size="11" font-style="italic" fill="#115e59">«interface»  «Service»</text>
+    <text x="132" y="37" text-anchor="middle" font-size="15" font-weight="bold" fill="#042f2e">ServicioNotificacion</text>
+    <line x1="0" y1="46" x2="265" y2="46" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="12" y="72" font-size="11.5" fill="#1e293b">+ obtenerNombreProveedor(): String</text>
+    <text x="12" y="98" font-size="11.5" font-weight="bold" fill="#0f766e">+ enviarAviso(dest, asunto, msg): void</text>
+  </g>
+
+  <!-- SERVICIOS CONCRETOS -->
+  <g transform="translate(420, 520)">
+    <rect width="230" height="110" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="230" height="38" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="115" y="14" text-anchor="middle" font-size="10" font-style="italic" fill="#0f766e">«ConcreteService 1»</text>
+    <text x="115" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#134e4a">ServicioNotificacionCorreo</text>
+    <text x="12" y="60" font-size="10.5" fill="#334155">- servidorSmtp: String</text>
+    <text x="12" y="82" font-size="10.5" fill="#0f766e">+ enviarAviso(...): void</text>
+  </g>
+
+  <g transform="translate(675, 520)">
+    <rect width="230" height="110" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="230" height="38" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="115" y="14" text-anchor="middle" font-size="10" font-style="italic" fill="#0f766e">«ConcreteService 2»</text>
+    <text x="115" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#134e4a">ServicioNotificacionSms</text>
+    <text x="12" y="60" font-size="10.5" fill="#334155">- operadorMovil: String</text>
+    <text x="12" y="82" font-size="10.5" fill="#0f766e">+ enviarAviso(...): void</text>
+  </g>
+
+  <g transform="translate(930, 520)">
+    <rect width="235" height="110" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect width="235" height="38" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="117" y="14" text-anchor="middle" font-size="10" font-style="italic" fill="#0f766e">«ConcreteService 3»</text>
+    <text x="117" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#134e4a">ServicioNotificacionPush</text>
+    <text x="12" y="60" font-size="10.5" fill="#334155">- plataformaApp: String</text>
+    <text x="12" y="82" font-size="10.5" fill="#0f766e">+ enviarAviso(...): void</text>
+  </g>
+
+  <!-- ENSABLADOR: Main -->
+  <g transform="translate(30, 495)">
+    <rect width="315" height="135" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+    <rect width="315" height="42" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="157" y="16" text-anchor="middle" font-size="10.5" font-style="italic" fill="#92400e">«Configurador / Bootstrap»</text>
+    <text x="157" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#451a03">Main</text>
+    <line x1="0" y1="42" x2="315" y2="42" stroke="#b45309" stroke-width="1.2"/>
+    <text x="12" y="64" font-size="11" fill="#1e293b">+ main(args: String[]): void</text>
+    <text x="12" y="86" font-size="10.5" fill="#64748b">// Registra servicios por clave y</text>
+    <text x="12" y="102" font-size="10.5" fill="#64748b">// demuestra claves válidas e inválidas</text>
+  </g>
+
+  <!-- RELACIONES -->
+  <line x1="345" y1="132" x2="416" y2="132" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#assocArrow)"/>
+  <path d="M 345 275 L 385 275 L 385 185 L 416 185" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#assocArrow)"/>
+
+  <!-- Localizador -> ServicioNotificacion (0..*) -->
+  <line x1="840" y1="145" x2="901" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#assocArrow)"/>
+  <text x="870" y="135" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f766e">0..*</text>
+
+  <!-- Localizador -> ServicioNoEncontradoException -->
+  <line x1="630" y1="265" x2="630" y2="311" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+  <text x="680" y="292" font-size="10.5" fill="#991b1b">«throws»</text>
+
+  <!-- Consumidores -> ServicioNotificacion -->
+  <path d="M 187 70 L 187 48 L 1037 48 L 1037 66" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#depArrow)"/>
+
+  <!-- Implementaciones -> ServicioNotificacion -->
+  <path d="M 535 520 L 535 470 L 990 470 L 990 224" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+  <path d="M 790 520 L 790 485 L 1035 485 L 1035 224" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+  <path d="M 1080 520 L 1080 224" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#implArrow)"/>
+</svg>
